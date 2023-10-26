@@ -119,21 +119,21 @@ nav ol li a {
   color: #3c4043;
 }
 
-nav ol li[selected] a {
+nav ol li.selected a {
   box-shadow: 0 1px 2px 0 rgb(60 64 67 / 30%), 0 2px 6px 2px rgb(60 64 67 / 15%);
 }
 
-nav ol li[completed] a,
-nav ol li[selected] a {
+nav ol li.completed a,
+nav ol li.selected a {
   font-weight: 600;
 }
 
-nav ol li a span {
+nav ol li a .step {
   display: flex;
   align-items: center;
 }
 
-nav ol li a span::before {
+nav ol li a .step::before {
   content: counter(li-count);
   display: inline-block;
   font-style: normal;
@@ -152,8 +152,8 @@ nav ol li a span::before {
   z-index: 1;
 }
 
-nav ol li[completed] a span::before,
-nav ol li[selected] a span::before {
+nav ol li.completed] a .step::before,
+nav ol li.selected] a .step::before {
   background-color: #1a73e8;
 }
 
