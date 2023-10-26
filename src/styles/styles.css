@@ -128,12 +128,12 @@ nav ol li[selected] a {
   font-weight: 600;
 }
 
-nav ol li a .step {
+nav ol li a span {
   display: flex;
   align-items: center;
 }
 
-nav ol li a .step::before {
+nav ol li a span::before {
   content: counter(li-count);
   display: inline-block;
   font-style: normal;
@@ -152,8 +152,8 @@ nav ol li a .step::before {
   z-index: 1;
 }
 
-nav ol li[completed] a .step::before,
-nav ol li[selected] a .step::before {
+nav ol li[completed] a span::before,
+nav ol li[selected] a span::before {
   background-color: #1a73e8;
 }
 
