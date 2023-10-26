@@ -152,8 +152,8 @@ nav ol li a .step::before {
   z-index: 1;
 }
 
-nav ol li.completed] a .step::before,
-nav ol li.selected] a .step::before {
+nav ol li.completed a .step::before,
+nav ol li.selected a .step::before {
   background-color: #1a73e8;
 }
 

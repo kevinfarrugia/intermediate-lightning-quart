@@ -12,9 +12,7 @@ export default function Home() {
         </p>
         <p>
           Use the pane on the left to navigate through the different demos, or
-          click the
-          <i>Start</i>
-          button below.
+          click the <i>Start</i> button below.
         </p>
       </div>
     </div>

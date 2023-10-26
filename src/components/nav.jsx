@@ -1,26 +1,28 @@
 import { Link, useRoute } from "wouter";
 
 export default function Nav() {
-  const [isActive] = useRoute("/");
+  const [isHomeActive] = useRoute("/");
+  const [isOneActive] = useRoute("/1");
+  const [isTwoActive] = useRoute("/2");
 
   return (
     <nav className="drawer">
       <ol>
-        <li>
+        <li className={isHomeActive ? "selected" : undefined}>
           <Link href="/">
-            <a href="/" selected={isActive ? "selected" : undefined}>
+            <a href="/">
               <span className="step">Welcome</span>
             </a>
           </Link>
         </li>
-        <li>
+        <li className={isOneActive ? "selected" : undefined}>
           <Link href="/1">
             <a href="/1">
               <span className="step">Blocking</span>
             </a>
           </Link>
         </li>
-        <li>
+        <li className={isTwoActive ? "selected" : undefined}>
           <Link href="/2">
             <a href="/2">
               <span className="step">
