@@ -46,14 +46,12 @@ export default function DemoOne() {
         />
       </p>
       <p>
-        In the performance panel above, the
-        <i>Keyboard</i>
-        interaction results in a long task. The task begins with the
-        <code>Event: keyup</code>
-        function, that eventually calls the
-        <code>performSyncWorkOnRoot</code> function. Once all these functions
-        have completed, the browser can yield to the main thread. For the
-        duration of the long task, the page is non-responsive.
+        In the performance panel above, the <i>Keyboard</i> interaction results
+        in a long task. The task begins with the <code>Event: keyup</code>{" "}
+        function, that eventually calls the <code>performSyncWorkOnRoot</code>{" "}
+        function. Once all these functions have completed, the browser can yield
+        to the main thread. For the duration of the long task, the page is
+        non-responsive.
       </p>
       <p>
         <details>

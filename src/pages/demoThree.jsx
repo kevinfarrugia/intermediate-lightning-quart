@@ -22,9 +22,7 @@ export default function DemoTwo() {
 
   return (
     <div className="wrapper">
-      <h2>
-        Yielding and Concurrent Mode
-      </h2>
+      <h2>Yielding and Concurrent Mode</h2>
       <p>
         This demo features a <code>Search</code> component that filters a list
         of 6000 records on each <code>keyup</code> and returns the most relevant
@@ -48,11 +46,10 @@ export default function DemoTwo() {
         />
       </p>
       <p>
-        In the performance panel above, the
-        <i>Keyboard</i>
-        interaction is no longer bound to the long task and the browser yields
-        to the main thread almost immediately. This makes the user interface
-        feel snappy and responsive.
+        In the performance panel above, the <i>Keyboard</i> interaction is no
+        longer bound to the long task and the browser yields to the main thread
+        almost immediately. This makes the user interface feel snappy and
+        responsive.
       </p>
       <p>
         <details>

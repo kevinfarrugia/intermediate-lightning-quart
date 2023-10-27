@@ -36,7 +36,7 @@ export default function DemoTwo() {
       </div>
       <p>
         If you observe the performance tab, you can notice the interaction
-        duration is much shorter.
+        duration is much shorter than in the previous demo.
       </p>
       <p>
         <img
@@ -48,11 +48,10 @@ export default function DemoTwo() {
         />
       </p>
       <p>
-        In the performance panel above, the
-        <i>Keyboard</i>
-        interaction is no longer bound to the long task and the browser yields
-        to the main thread almost immediately. This makes the user interface
-        feel snappy and responsive.
+        In the performance panel above, the <i>Keyboard</i> interaction is no
+        longer bound to the long task and the browser yields to the main thread
+        almost immediately. This makes the user interface feel snappy and
+        responsive.
       </p>
       <p>
         <details>

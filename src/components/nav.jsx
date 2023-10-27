@@ -1,9 +1,11 @@
 import { Link, useRoute } from "wouter";
 
 export default function Nav() {
+  // TODO: Refactor into a DRY component
   const [isHomeActive] = useRoute("/");
   const [isOneActive] = useRoute("/1");
   const [isTwoActive] = useRoute("/2");
+  const [isThreeActive] = useRoute("/3");
 
   return (
     <nav className="drawer">
@@ -27,6 +29,15 @@ export default function Nav() {
             <a href="/2">
               <span className="step">
                 <code>useTransition</code>
+              </span>
+            </a>
+          </Link>
+        </li>
+        <li className={isThreeActive ? "selected" : undefined}>
+          <Link href="/3">
+            <a href="/3">
+              <span className="step">
+                <code>Yielding</code>
               </span>
             </a>
           </Link>
