@@ -1,5 +1,11 @@
 import * as React from "react";
 
+function yieldToMain() {
+  return new Promise((resolve) => {
+    setTimeout(resolve, 0);
+  });
+}
+
 // compare similarity between two strings
 // source: https://github.com/stephenjjbrown/string-similarity-js
 const stringSimilarity = (
@@ -34,17 +40,28 @@ const stringSimilarity = (
   return (match * 2) / (str1.length + str2.length - (substringLength - 1) * 2);
 };
 
-// filter the results by search term
-const filterResults = (data, searchTerm, limit) => {
-  return data
-    .sort((a, b) => {
-      const aName = `${a.firstName} ${a.lastName}`;
-      const bName = `${b.firstName} ${b.lastName}`;
-      return (
-        stringSimilarity(bName, searchTerm) -
-        stringSimilarity(aName, searchTerm)
-      );
+// filter and limit the results by search term
+const filterResults = async (data, searchTerm, limit) => {
+  // set a 50ms deadline
+  let deadline = performance.now() + 50;
+
+  const sortedData = await Promise.all(
+    data.map(async (n) => {
+      // yield every 50ms
+      if (performance.now() >= deadline) {
+        // update the deadline
+        deadline = performance.now() + 50;
+
+        await yieldToMain();
+      }
+
+      const name = `${n.firstName} ${n.lastName}`;
+      return { ...n, similarityScore: stringSimilarity(name, searchTerm) };
     })
+  );
+
+  return sortedData
+    .sort((a, b) => b.similarityScore - a.similarityScore)
     .slice(0, limit);
 };
 
@@ -52,7 +69,9 @@ export default function SearchResults({ searchTerm, data, isPending }) {
   const [results, setResults] = React.useState([]);
   React.useEffect(() => {
     if (data && data.length && searchTerm) {
-      setResults(filterResults(data, searchTerm, 30));
+      filterResults(data, searchTerm, 30).then((sortedData) => {
+        setResults(sortedData);
+      });
     }
   }, [searchTerm, data]);
 

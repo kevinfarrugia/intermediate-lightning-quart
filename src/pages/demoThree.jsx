@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import Search from "../components/searchOptimized";
+import Search from "../components/searchYield";
 
 export default function DemoTwo() {
   const [initial, setInitial] = React.useState([]);
@@ -24,10 +24,16 @@ export default function DemoTwo() {
     <div className="wrapper">
       <h2>Yielding and Concurrent Mode</h2>
       <p>
-        This demo features a <code>Search</code> component that filters a list
-        of 6000 records on each <code>keyup</code> and returns the most relevant
-        30 results. This will cause the main thread to block while React updates
-        and renders the components.
+        In the previous example—even if React is yielding to the main thread
+        while processing the state changes—interacting with the page when the
+        page is processing the <code>filterResults</code> long task will result
+        in an unresponsive UI.
+      </p>
+      <p>
+        This demo, in addition to using <code>useTransition</code>, yields every
+        50 milliseconds while processing <code>filterResults</code>. This allows
+        the browser to break down the long task into smaller tasks and handle
+        user input and render critical updates.
       </p>
       <div className="demo">
         <Search data={initial} />
@@ -51,11 +57,10 @@ export default function DemoTwo() {
         almost immediately. This makes the user interface feel snappy and
         responsive.
       </p>
-      <p>
-        <details>
-          <summary>View Source Code</summary>
-          <pre>
-            <code>{`export default function Search({ data }) {
+      <details>
+        <summary>View Source Code</summary>
+        <pre>
+          <code>{`export default function Search({ data }) {
   const [isPending, startTransition] = React.useTransition();
   const [searchTerm, setSearchTerm] = React.useState();
   
@@ -77,9 +82,8 @@ export default function DemoTwo() {
     </>
   );
 }`}</code>
-          </pre>
-        </details>
-      </p>
+        </pre>
+      </details>
     </div>
   );
 }
