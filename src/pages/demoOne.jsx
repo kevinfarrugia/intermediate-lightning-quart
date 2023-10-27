@@ -26,7 +26,7 @@ export default function DemoOne() {
       <p>
         This demo features a <code>Search</code> component that filters a list
         of 6000 records on each <code>keyup</code> and returns the most relevant
-        30 rows. This will cause the main thread to block while React updates
+        30 results. This will cause the main thread to block while React updates
         and renders the components.
       </p>
       <div className="demo">

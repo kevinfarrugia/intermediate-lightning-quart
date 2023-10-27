@@ -48,7 +48,7 @@ const filterResults = (data, searchTerm, limit) => {
     .slice(0, limit);
 };
 
-export default function SearchResults({ searchTerm, data }) {
+export default function SearchResults({ searchTerm, data, isPending }) {
   const [results, setResults] = React.useState([]);
   React.useEffect(() => {
     if (data && data.length && searchTerm) {
@@ -57,7 +57,7 @@ export default function SearchResults({ searchTerm, data }) {
   }, [searchTerm, data]);
 
   return (
-    <div className="results-pane">
+    <div className={`results-pane ${isPending ? "loading" : ""}`}>
       {results && Boolean(results.length) && (
         <ul id="list">
           {results.map((n) => (

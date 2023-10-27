@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import Search from "../components/search";
+import Search from "../components/searchOptimized";
 
 export default function DemoTwo() {
   const [initial, setInitial] = React.useState([]);
@@ -25,8 +25,9 @@ export default function DemoTwo() {
       <h2>Concurrent Mode</h2>
       <p>
         This demo features a <code>Search</code> component that filters a list
-        of 6000 records on each <code>keyup</code>. This will cause the main
-        thread to block while React updates all the rows.
+        of 6000 records on each <code>keyup</code> and returns the most relevant
+        30 results. This will cause the main thread to block while React updates
+        and renders the components.
       </p>
       <div className="demo">
         <Search data={initial} />
