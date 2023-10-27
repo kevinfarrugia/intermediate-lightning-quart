@@ -39,12 +39,14 @@ export default function DemoTwo() {
         <Search data={initial} />
       </div>
       <p>
-        If you observe the performance tab, you can notice the interaction
-        duration is much shorter.
+        If you observe the performance tab, you can observe that the{" "}
+        <code>filterResults</code> function is spread over multiple tasks and
+        the browser yields to the main thread immediately after user
+        interaction.
       </p>
       <p>
         <img
-          src="https://cdn.glitch.global/4e458c4e-d71c-4d34-abec-2df68f83a5d9/Learn%20Performance%20-%20React%20Concurrent%20Mode%20-%20useTransition.png?v=1698395069750"
+          src="https://cdn.glitch.global/4e458c4e-d71c-4d34-abec-2df68f83a5d9/Learn%20Performance%20-%20React%20Concurrent%20Mode%20-%20Yielding.png?v=1698399464526"
           alt="Chrome DevTools Performance panel showing a Keyboard interaction and two long tasks."
           width="891"
           height="481"
@@ -52,36 +54,42 @@ export default function DemoTwo() {
         />
       </p>
       <p>
-        In the performance panel above, the <i>Keyboard</i> interaction is no
-        longer bound to the long task and the browser yields to the main thread
-        almost immediately. This makes the user interface feel snappy and
-        responsive.
+        In the performance panel above, the <i>filterResults</i> function is
+        processed over two tasks.
       </p>
       <details>
         <summary>View Source Code</summary>
         <pre>
-          <code>{`export default function Search({ data }) {
-  const [isPending, startTransition] = React.useTransition();
-  const [searchTerm, setSearchTerm] = React.useState();
-  
-  const handleKeyUp = React.useCallback((n) => {
-    startTransition(() => {
-      setSearchTerm(n.target.value.toLowerCase());
-    })
+          <code>{`function yieldToMain() {
+  return new Promise((resolve) => {
+    setTimeout(resolve, 0);
   });
+}
+          
+// filter and limit the results by search term
+const filterResults = async (data, searchTerm, limit) => {
+  // set a 50ms deadline
+  let deadline = performance.now() + 50;
 
-  return (
-    <>
-      <div className="input-pane">
-        <input
-          type="text"
-          onKeyUp={handleKeyUp}
-        />
-      </div>
-      <SearchResults searchTerm={searchTerm} data={data} isPending={isPending} />
-    </>
+  const sortedData = await Promise.all(
+    data.map(async (n) => {
+      // yield every 50ms
+      if (performance.now() >= deadline) {
+        // update the deadline
+        deadline = performance.now() + 50;
+
+        await yieldToMain();
+      }
+
+      const name = n.firstName + " " n.lastName;
+      return { ...n, similarityScore: stringSimilarity(name, searchTerm) };
+    })
   );
-}`}</code>
+
+  return sortedData
+    .sort((a, b) => b.similarityScore - a.similarityScore)
+    .slice(0, limit);
+};`}</code>
         </pre>
       </details>
     </div>
