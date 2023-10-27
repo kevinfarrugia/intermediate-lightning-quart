@@ -4,6 +4,10 @@ import SearchResults from "./searchResults";
 
 export default function Search({ data }) {
   const [searchTerm, setSearchTerm] = React.useState();
+  
+  const handleKeyUp = React.useCallback((n) => {
+    setSearchTerm(n.target.value.toLowerCase());
+  });
 
   return (
     <>
@@ -13,9 +17,7 @@ export default function Search({ data }) {
           type="text"
           placeholder="Search..."
           autoComplete="off"
-          onKeyUp={(n) => {
-            setSearchTerm(n.target.value.toLowerCase());
-          }}
+          onKeyUp={handleKeyUp}
         />
       </div>
       <SearchResults searchTerm={searchTerm} data={data} />

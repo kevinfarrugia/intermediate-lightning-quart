@@ -61,15 +61,17 @@ export default function DemoOne() {
           <pre>
             <code>{`export default function Search({ data }) {
   const [searchTerm, setSearchTerm] = React.useState();
+  
+  const handleKeyUp = React.useCallback((n) => {
+    setSearchTerm(n.target.value.toLowerCase());
+  });
 
   return (
     <>
       <div className="input-pane">
         <input
           type="text"
-          onKeyUp={(n) => {
-            setSearchTerm(n.target.value.toLowerCase());
-          }}
+          onKeyUp={handleKeyUp}
         />
       </div>
       <SearchResults searchTerm={searchTerm} data={data} />
