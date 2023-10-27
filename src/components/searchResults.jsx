@@ -36,27 +36,32 @@ const stringSimilarity = (
 
 // filter the results by search term
 const filterResults = (data, searchTerm, limit) => {
-  return data.sort((a, b) => {
-    const aName = `${a.firstName} ${a.lastName}`;
-    const bName = `${b.firstName} ${b.lastName}`;
-    return (
-      stringSimilarity(bName, searchTerm) - stringSimilarity(aName, searchTerm)
-    );
-  }).split(0,limit);
+  return data
+    .sort((a, b) => {
+      const aName = `${a.firstName} ${a.lastName}`;
+      const bName = `${b.firstName} ${b.lastName}`;
+      return (
+        stringSimilarity(bName, searchTerm) -
+        stringSimilarity(aName, searchTerm)
+      );
+    })
+    .slice(0, limit);
 };
 
 export default function SearchResults({ searchTerm, data }) {
   const [results, setResults] = React.useState([]);
   React.useEffect(() => {
-    setResults(filterResults(data, searchTerm, 30));
-  }, [searchTerm, data])
+    if (data && data.length && searchTerm) {
+      setResults(filterResults(data, searchTerm, 30));
+    }
+  }, [searchTerm, data]);
 
   return (
     <div className="results-pane">
       {results && Boolean(results.length) && (
         <ul id="list">
           {results.map((n) => (
-            <li>
+            <li key={n._id}>
               {n.firstName} {n.lastName}
             </li>
           ))}
