@@ -1,10 +1,10 @@
-import {useState} from "react";
+import * as React from "react";
 
 import SearchResults from "./searchResults";
 
-export default function Search(props) {
-  const [searchTerm, setSearchTerm] = useState();
-  
+export default function Search({ data }) {
+  const [searchTerm, setSearchTerm] = React.useState();
+
   return (
     <>
       <div className="input-pane">
@@ -14,11 +14,11 @@ export default function Search(props) {
           placeholder="Search..."
           autoComplete="off"
           onKeyUp={(n) => {
-            console.log(n.target.value);
+            setSearchTerm(n.target.value.toLowerCase());
           }}
         />
       </div>
-      <SearchResults searchTerm={searchTerm} />
+      <SearchResults searchTerm={searchTerm} data={data} />
     </>
   );
 }
