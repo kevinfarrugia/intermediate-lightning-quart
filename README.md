@@ -1,5 +1,8 @@
-# /learn/performance
+# Learn Performance - web.dev - React Concurrent Mode
 
-## Credits
+Course material: https://web.dev/learn/performance/scheduling
 
-- Random JSON data generated using [JSON Generator](https://json-generator.com/)
+---
+
+Author: [Kevin Farrugia](https://imkev.dev)
+
