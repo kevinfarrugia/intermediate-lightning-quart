@@ -1,11 +1,9 @@
-import { Link, useRoute } from "wouter";
+import { Link } from "react-router-dom";
+import { useRouteMatch } from "react-router";
 
 export default function Nav() {
-  // TODO: Refactor into a DRY component
-  const [isHomeActive] = useRoute("/");
-  const [isOneActive] = useRoute("/1");
-  const [isTwoActive] = useRoute("/2");
-  const [isThreeActive] = useRoute("/3");
+  const [isHomeActive] = useRouteMatch("/");
+  const [isAboutActive] = useRouteMatch("/about");
 
   return (
     <nav className="drawer">
@@ -13,31 +11,15 @@ export default function Nav() {
         <li className={isHomeActive ? "selected" : undefined}>
           <Link href="/">
             <a href="/">
-              <span className="step">Welcome</span>
+              <span className="step">Home</span>
             </a>
           </Link>
         </li>
-        <li className={isOneActive ? "selected" : undefined}>
-          <Link href="/1">
-            <a href="/1">
-              <span className="step">Blocking</span>
-            </a>
-          </Link>
-        </li>
-        <li className={isTwoActive ? "selected" : undefined}>
-          <Link href="/2">
-            <a href="/2">
+        <li className={isAboutActive ? "selected" : undefined}>
+          <Link href="/about">
+            <a href="/about">
               <span className="step">
-                <code>useTransition</code>
-              </span>
-            </a>
-          </Link>
-        </li>
-        <li className={isThreeActive ? "selected" : undefined}>
-          <Link href="/3">
-            <a href="/3">
-              <span className="step">
-                <code>Yielding</code>
+                <code>About</code>
               </span>
             </a>
           </Link>

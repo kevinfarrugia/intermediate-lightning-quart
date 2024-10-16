@@ -1,22 +1,16 @@
 import * as React from "react";
-import { Link } from "wouter";
+import { Link } from "react-router-dom";
 
 export default function Home() {
+  const history = useHistory();
+  
+  console.log("Home:", history)
+  
   return (
     <div className="wrapper">
-      <h2>Welcome</h2>
+      <h2>Home</h2>
       <div>
-        <p>
-          Welcome to this demo - part of the{" "}
-          <a href="https://web.dev/learn/performance/">
-            web.dev Learn Performance
-          </a>{" "}
-          series. During this demo we will be covering React's Concurrent Mode.
-        </p>
-        <p>
-          Use the pane on the left to navigate through the different demos, or
-          click the <i>Start</i> button below.
-        </p>
+        <p>Lorem ipsum</p>
       </div>
     </div>
   );

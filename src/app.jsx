@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Router, Link } from "wouter";
+import { Router, Link } from "react-router";
 
 import "./styles/styles.css";
 
@@ -10,7 +10,7 @@ export default function Home() {
   return (
     <div className="content">
       <div className="title">
-        <h1>Learn Performance - React Concurrent Mode</h1>
+        <h1>Demo</h1>
       </div>
       <Router>
         <Nav />
