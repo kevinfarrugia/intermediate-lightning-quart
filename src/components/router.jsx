@@ -12,9 +12,9 @@ import About from "../pages/about";
 
 function Router() {
   const navigate = useNavigate();
-  console.log(performance.now(), "Rendering <Router>");
-
   const location = useLocation();
+
+  console.log(performance.now(), "Rendering <Router>");
   console.log(performance.now(), {
     pathname: location.pathname,
     search: location.search,
