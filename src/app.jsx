@@ -1,9 +1,12 @@
 import Router from "./components/router";
+import {BrowserRouter} from "react-router-dom";
 
 function App() {
   return (
     <main>
-      <Router />
+      <BrowserRouter>
+        <Router />
+      </BrowserRouter>
     </main>
   );
 }
