@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
-import { useRouteMatch } from "react-router";
+import { useResolvedPath } from "react-router";
 
 export default function Nav() {
-  const [isHomeActive] = useRouteMatch("/");
-  const [isAboutActive] = useRouteMatch("/about");
+  const url = useResolvedPath("").pathname;
+  const [isHomeActive] = url === "/";
+  const [isAboutActive] = url === "/about";
 
   return (
     <nav className="drawer">

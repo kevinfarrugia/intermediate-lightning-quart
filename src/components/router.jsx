@@ -1,11 +1,20 @@
-import * as React from "react";
-import { Switch, Route, Router } from "react-router";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Home from "../pages/home";
 import About from "../pages/about";
 
-export default () => (
-  <Switch>
-    <Route path="/" component={Home} />
-    <Route path="/about" component={About} />
-  </Switch>
-);
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <Home />,
+  },
+  {
+    path: "/about",
+    element: <About />,
+  },
+]);
+
+function Router() {
+  return <RouterProvider router={router} />;
+}
+
+export default Router;

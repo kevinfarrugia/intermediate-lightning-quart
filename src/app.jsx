@@ -1,23 +1,11 @@
-import React, { useState, useEffect } from "react";
-import { Router, Link } from "react-router";
+import Router from "./components/router";
 
-import "./styles/styles.css";
-
-import Nav from "./components/nav.jsx";
-import PageRouter from "./components/router.jsx";
-
-export default function Home() {
+function App() {
   return (
-    <div className="content">
-      <div className="title">
-        <h1>Demo</h1>
-      </div>
-      <Router>
-        <Nav />
-        <main>
-          <PageRouter />
-        </main>
-      </Router>
-    </div>
+    <main>
+      <Router />
+    </main>
   );
 }
+
+export default App;
