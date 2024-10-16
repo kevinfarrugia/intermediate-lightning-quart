@@ -1,6 +1,6 @@
 import Router from "./components/router";
 import {BrowserRouter} from "react-router-dom";
-import 
+import Nav from "./components/nav";
 
 function App() {
   return (

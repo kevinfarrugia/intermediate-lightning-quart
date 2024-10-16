@@ -11,14 +11,17 @@ import Home from "../pages/home";
 import About from "../pages/about";
 
 function Router() {
-  // console.log may appear twice due to React.StrictMode
   const navigate = useNavigate();
-  console.log(performance.now(), "Rendering router...");
+  console.log(performance.now(), "Rendering <Router>");
 
   const location = useLocation();
-  console.log(performance.now(), location.pathname, location.search);
+  console.log(performance.now(), {
+    pathname: location.pathname,
+    search: location.search,
+  });
 
   React.useEffect(() => {
+    console.log("Removing querystring...");
     navigate(location.pathname, { replace: true });
   }, []);
 

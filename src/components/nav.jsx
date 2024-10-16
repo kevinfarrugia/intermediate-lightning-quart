@@ -1,29 +1,20 @@
-import { Link } from "react-router-dom";
-import { useResolvedPath } from "react-router";
+import { NavLink } from "react-router-dom";
 
 export default function Nav() {
-  const url = useResolvedPath("").pathname;
-  const [isHomeActive] = url === "/";
-  const [isAboutActive] = url === "/about";
-
   return (
-    <nav className="drawer">
+    <nav>
       <ol>
-        <li className={isHomeActive ? "selected" : undefined}>
-          <Link href="/">
-            <a href="/">
-              <span className="step">Home</span>
-            </a>
-          </Link>
+        <li>
+          <NavLink to="/?a=b">
+            <span className="step">Home</span>
+          </NavLink>
         </li>
-        <li className={isAboutActive ? "selected" : undefined}>
-          <Link href="/about">
-            <a href="/about">
-              <span className="step">
-                <code>About</code>
-              </span>
-            </a>
-          </Link>
+        <li>
+          <NavLink to="/about?a=b">
+            <span className="step">
+              <code>About</code>
+            </span>
+          </NavLink>
         </li>
       </ol>
     </nav>
